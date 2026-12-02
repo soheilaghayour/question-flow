@@ -11,17 +11,13 @@ export async function createJobRepository(
   const jobs = new Map<string, unknown>();
   const jobSchema = z.object({ id: z.string().min(1) });
   for (const path of filePaths) {
-    try {
-      const stringifiedJob = await readFile(path, "utf8");
-      const job = JSON.parse(stringifiedJob);
-      const result = jobSchema.safeParse(job);
-      if (result.success) {
-        jobs.set(job.id, job);
-      } else {
-        console.warn(`Skipped ${path}: it has no valid id`);
-      }
-    } catch (error) {
-      console.warn(`Skipped ${path}: could not read or parse it`, error);
+    const stringifiedJob = await readFile(path, "utf8");
+    const job = JSON.parse(stringifiedJob);
+    const result = jobSchema.safeParse(job);
+    if (result.success) {
+      jobs.set(job.id, job);
+    } else {
+      console.warn(`Skipped ${path}: it has no valid id`);
     }
   }
   return {

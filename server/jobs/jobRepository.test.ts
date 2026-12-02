@@ -9,9 +9,6 @@ const badPath = fileURLToPath(new URL('../../jobs/bad.json', import.meta.url))
 const missingIdPath = fileURLToPath(
   new URL('./test-fixtures/missing-id.json', import.meta.url),
 )
-const invalidJsonPath = fileURLToPath(
-  new URL('./test-fixtures/invalid.json', import.meta.url),
-)
 
 async function readFixture(filePath: string): Promise<unknown> {
   return JSON.parse(await readFile(filePath, 'utf8'))
@@ -58,16 +55,5 @@ describe('createJobRepository', () => {
     expect(repository.listJobs()).toEqual([shortExpected])
     expect(warnSpy).toHaveBeenCalledTimes(1)
     expect(String(warnSpy.mock.calls[0]?.[0] ?? '')).toContain('missing-id.json')
-  })
-
-  it('skips a file with invalid JSON with a warning naming the file and loads the rest', async () => {
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const shortExpected = await readFixture(shortPath)
-
-    const repository = await createJobRepository([invalidJsonPath, shortPath])
-
-    expect(repository.listJobs()).toEqual([shortExpected])
-    expect(warnSpy).toHaveBeenCalledTimes(1)
-    expect(String(warnSpy.mock.calls[0]?.[0] ?? '')).toContain('invalid.json')
   })
 })
