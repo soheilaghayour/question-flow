@@ -207,8 +207,7 @@ D40. **Files are grouped by who uses them, not by component kind (atoms,
      is shared; the [colocation rule](CLAUDE.md#rules-that-never-change) is the rule.
 
 D41. **Express 5 server in `server/`, one `package.json`, Vite proxies `/api`.** Express is
-     the job-ad mainstream, minimal, and shows the HTTP layer; the proxy gives one origin,
-     so no CORS.
+     minimal and shows the HTTP layer; the proxy gives one origin, so no CORS.
 
 ## Open PM questions
 
@@ -256,7 +255,6 @@ D41. **Express 5 server in `server/`, one `package.json`, Vite proxies `/api`.**
 - **CSS modules + tokens.css** — equivalent power, but `ui/`-as-role-layer + `@theme`
   semantic tokens give the same single-point changes with co-located styling.
 - **i18next** — library weight for ~30 strings.
-- **Hono** — fits technically, but job ads rarely name it.
 - **Next.js** — would rewrite the frontend (routing, wizard URLs, tests), and Server Actions hide the HTTP layer.
 - **NestJS as the first framework** — hides the HTTP layer behind decorators, needs `emitDecoratorMetadata` (esbuild and Vitest need an SWC plugin), and class-validator duplicates zod.
 - **npm workspaces** — three `package.json` files and every file moved, for no gain here.
