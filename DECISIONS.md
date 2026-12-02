@@ -209,6 +209,10 @@ D40. **Files are grouped by who uses them, not by component kind (atoms,
 D41. **Express 5 server in `server/`, one `package.json`, Vite proxies `/api`.** Express is
      minimal and shows the HTTP layer; the proxy gives one origin, so no CORS.
 
+D42. **The server serves the raw job configs and indexes them only by `id`.** Normalization
+     has one home and that is the client for now. `edge-cases.json` is a test
+     fixture and is not served.
+
 ## Open PM questions
 
 - `bad.json` demands "PDF only" in prose but the contract allows four types — should file
@@ -225,6 +229,7 @@ D41. **Express 5 server in `server/`, one `package.json`, Vite proxies `/api`.**
   `min=today` on the input.
 - `must_be_true: false` is treated as "rule off" silently — a recruiter who typo'd `false`
   meaning `true` loses their knockout without a trace. Authoring-side validation?
+- Should normalization move to the server, so clients only ever receive valid jobs?
 
 ## Rejected approaches
 
