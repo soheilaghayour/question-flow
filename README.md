@@ -18,7 +18,9 @@ Testing Library.
 
 ```sh
 npm install
-npm run dev        # start the app (pick one of the three job configs on the job page)
+npm run dev        # start web (:5173) and server (:3000) together
+npm run dev:web    # start Vite web app only
+npm run dev:server # start Express server only (tsx watch)
 npm test           # run the test suite
 npm run lint       # eslint
 npm run typecheck  # tsc -b
@@ -28,6 +30,7 @@ npm run build      # typecheck + production build
 ## How it's built
 
 ```
+Browser (:5173) ──/api/*──▶ Express (:3000, server/)
 Raw Config ──▶ normalizeJob() ──▶ Wizard Flow (Confirm → 3/step → Review) ──▶ Submit
                       │                                                        │
                  Pure logic                                              console.log(payload)

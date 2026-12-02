@@ -25,6 +25,9 @@ See [`README.md` → Running it](README.md#running-it).
 ## Structure
 
 ```
+server/
+  app.ts                # createApp(): Express 5 app and routes (no listen)
+  index.ts              # entry point: binds PORT and logs URL
 src/
   routes.tsx            # URL → page (react-router)
   layout/               # App: header + <main> around every page (AppHeader, LanguageSwitch)
