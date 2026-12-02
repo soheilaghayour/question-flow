@@ -206,6 +206,9 @@ D40. **Files are grouped by who uses them, not by component kind (atoms,
      molecules, domain, hooks).** Those folders hid whether a file belongs to one screen or
      is shared; the [colocation rule](CLAUDE.md#rules-that-never-change) is the rule.
 
+D41. **Express 5 server in `server/`, one `package.json`, Vite proxies `/api`.** Express is
+     minimal and shows the HTTP layer; the proxy gives one origin, so no CORS.
+
 ## Open PM questions
 
 - `bad.json` demands "PDF only" in prose but the contract allows four types — should file
@@ -252,10 +255,14 @@ D40. **Files are grouped by who uses them, not by component kind (atoms,
 - **CSS modules + tokens.css** — equivalent power, but `ui/`-as-role-layer + `@theme`
   semantic tokens give the same single-point changes with co-located styling.
 - **i18next** — library weight for ~30 strings.
+- **Next.js** — would rewrite the frontend (routing, wizard URLs, tests), and Server Actions hide the HTTP layer.
+- **NestJS as the first framework** — hides the HTTP layer behind decorators, needs `emitDecoratorMetadata` (esbuild and Vitest need an SWC plugin), and class-validator duplicates zod.
+- **npm workspaces** — three `package.json` files and every file moved, for no gain here.
+- **CORS headers** — the Vite proxy gives one origin.
 
 ## Left out and why
 
-- **Backend / real submission** — payload in console + candidate confirmation is the contract deliverable.
+- **Real submission** — payload in console + candidate confirmation is the contract deliverable.
 - **`rating` question type** — unknown type per contract; dropped by normalize, by design.
 - **Case-conversion layer** — ruled out by the [snake_case rule](CLAUDE.md#naming-conventions).
 - **Drafts in localStorage** — helps only people who leave and return; lowest impact per hour. Leaving the form drops answers. localStorage holds only applied job ids (D29).

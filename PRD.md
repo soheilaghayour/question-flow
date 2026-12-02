@@ -58,7 +58,7 @@ candidates. V1 solves correctness; V2 solves completion.
 
 ## Out of scope
 
-- Real submission, backend, auth — the logged payload is the deliverable.
+- Real submission, auth — the logged payload is the deliverable.
 - Recruiter config authoring/validation tooling (we only console-warn).
 - Profile editing (profile is a read-only fixture).
 - New question types (e.g. `rating` stays an ignored unknown type).
